@@ -1,13 +1,16 @@
 <template>
   <div>
-    <el-button type="primary">1111</el-button>
-    <h1>测试svg</h1>
-    <SvgIcon name="home" width="50" height="50" color="red"></SvgIcon>
+    <router-view></router-view>
   </div>
 </template>
 
 <script setup lang="ts">
-import SvgIcon from "@/components/SvgIcon/index.vue";
+import { login } from "@/api/user/index";
+import { onMounted } from "vue";
+
+onMounted(() => {
+  login({ username: "admin", password: "111111" });
+});
 </script>
 
 <style scoped lang="scss"></style>
